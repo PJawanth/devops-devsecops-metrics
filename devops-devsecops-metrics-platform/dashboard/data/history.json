@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "title": "Metrics History",
+    "description": "Historical metrics data for trend analysis",
+    "version": "1.0"
+  },
+  "history": [],
+  "summary": {
+    "total_snapshots": 0,
+    "oldest_snapshot": null,
+    "newest_snapshot": null,
+    "retention_days": 90
+  },
+  "trends": {
+    "dora": {
+      "deployment_frequency": [],
+      "lead_time": [],
+      "change_failure_rate": [],
+      "time_to_restore": []
+    },
+    "security": {
+      "security_score": [],
+      "open_vulnerabilities": []
+    },
+    "reliability": {
+      "availability": [],
+      "error_rate": [],
+      "latency_p95": []
+    },
+    "slo": {
+      "error_budget_remaining": [],
+      "compliance_pct": []
+    }
+  },
+  "updated_at": null
+}

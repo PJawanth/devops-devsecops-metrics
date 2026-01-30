@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "title": "Application Metrics Dashboard",
+    "description": "Application reliability and performance metrics",
+    "refreshInterval": 60,
+    "version": "1.0"
+  },
+  "latency": {
+    "p50_ms": 0,
+    "p95_ms": 0,
+    "p99_ms": 0,
+    "avg_ms": 0,
+    "targets": {
+      "p50_target_ms": 100,
+      "p95_target_ms": 500,
+      "p99_target_ms": 1000
+    },
+    "status": {
+      "p50": "unknown",
+      "p95": "unknown",
+      "p99": "unknown",
+      "overall": "unknown"
+    }
+  },
+  "error_rate": {
+    "rate_pct": 0,
+    "total_requests": 0,
+    "failed_requests": 0,
+    "thresholds": {
+      "target": 0.1,
+      "warning": 1.0,
+      "critical": 5.0
+    },
+    "status": "unknown"
+  },
+  "availability": {
+    "availability_pct": 0,
+    "downtime_minutes": 0,
+    "period_hours": 24,
+    "thresholds": {
+      "target": 99.9,
+      "warning": 99.5,
+      "critical": 99.0
+    },
+    "status": "unknown"
+  },
+  "request_volume": {
+    "total_requests": 0,
+    "requests_per_minute": 0,
+    "requests_per_second": 0
+  },
+  "dependencies": {
+    "total_dependencies": 0,
+    "healthy": 0,
+    "degraded": 0,
+    "unhealthy": 0,
+    "status": "unknown"
+  },
+  "reliability_score": {
+    "score": 0,
+    "status": "unknown",
+    "component_scores": {
+      "latency": 0,
+      "error_rate": 0,
+      "availability": 0,
+      "dependencies": 0
+    }
+  },
+  "updated_at": null
+}

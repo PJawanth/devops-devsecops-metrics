@@ -1,0 +1,393 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/devops-metrics-config.schema.json",
+  "title": "DevOps/DevSecOps Metrics Platform Configuration",
+  "description": "Configuration schema for the metrics platform",
+  "type": "object",
+  "properties": {
+    "general": {
+      "type": "object",
+      "properties": {
+        "timezone": {
+          "type": "string",
+          "description": "Timezone for date/time operations"
+        },
+        "log_level": {
+          "type": "string",
+          "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+        },
+        "cache_ttl_minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "github": {
+      "type": "object",
+      "properties": {
+        "api_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "token_env_var": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "repositories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rate_limit_buffer": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retry_delay_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "azure": {
+      "type": "object",
+      "properties": {
+        "auth_method": {
+          "type": "string",
+          "enum": ["managed_identity", "service_principal", "cli"]
+        },
+        "tenant_id": {
+          "type": "string"
+        },
+        "client_id": {
+          "type": "string"
+        },
+        "subscription_id": {
+          "type": "string"
+        },
+        "resource_group": {
+          "type": "string"
+        },
+        "app_insights": {
+          "type": "object",
+          "properties": {
+            "app_id": { "type": "string" },
+            "instrumentation_key": { "type": "string" },
+            "workspace_id": { "type": "string" }
+          }
+        },
+        "monitor": {
+          "type": "object",
+          "properties": {
+            "workspace_id": { "type": "string" },
+            "log_analytics_workspace": { "type": "string" }
+          }
+        },
+        "aks": {
+          "type": "object",
+          "properties": {
+            "cluster_name": { "type": "string" },
+            "resource_group": { "type": "string" }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "string",
+              "enum": ["subscription", "resource_group", "management_group"]
+            },
+            "budget_name": { "type": "string" }
+          }
+        }
+      }
+    },
+    "prometheus": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "url": { "type": "string", "format": "uri" },
+        "username": { "type": "string" }
+      }
+    },
+    "dora": {
+      "type": "object",
+      "properties": {
+        "deployment_frequency": {
+          "type": "object",
+          "properties": {
+            "elite": { "type": "number" },
+            "high": { "type": "number" },
+            "medium": { "type": "number" },
+            "low": { "type": "number" }
+          }
+        },
+        "lead_time": {
+          "type": "object",
+          "properties": {
+            "elite": { "type": "number" },
+            "high": { "type": "number" },
+            "medium": { "type": "number" },
+            "low": { "type": "number" }
+          }
+        },
+        "change_failure_rate": {
+          "type": "object",
+          "properties": {
+            "elite": { "type": "number" },
+            "high": { "type": "number" },
+            "medium": { "type": "number" },
+            "low": { "type": "number" }
+          }
+        },
+        "time_to_restore": {
+          "type": "object",
+          "properties": {
+            "elite": { "type": "number" },
+            "high": { "type": "number" },
+            "medium": { "type": "number" },
+            "low": { "type": "number" }
+          }
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "properties": {
+        "wip_limit": { "type": "integer", "minimum": 1 },
+        "cycle_time": {
+          "type": "object",
+          "properties": {
+            "target": { "type": "number" },
+            "warning": { "type": "number" },
+            "critical": { "type": "number" }
+          }
+        },
+        "throughput_period_days": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "devsecops": {
+      "type": "object",
+      "properties": {
+        "vulnerability_sla": {
+          "type": "object",
+          "properties": {
+            "critical": { "type": "number" },
+            "high": { "type": "number" },
+            "medium": { "type": "number" },
+            "low": { "type": "number" }
+          }
+        },
+        "scan_coverage": {
+          "type": "object",
+          "properties": {
+            "sast": { "type": "number", "minimum": 0, "maximum": 100 },
+            "dast": { "type": "number", "minimum": 0, "maximum": 100 },
+            "sca": { "type": "number", "minimum": 0, "maximum": 100 },
+            "secrets": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "policy_compliance_target": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "app_reliability": {
+      "type": "object",
+      "properties": {
+        "latency": {
+          "type": "object",
+          "properties": {
+            "p50_target": { "type": "number" },
+            "p95_target": { "type": "number" },
+            "p99_target": { "type": "number" }
+          }
+        },
+        "error_rate": {
+          "type": "object",
+          "properties": {
+            "target": { "type": "number" },
+            "warning": { "type": "number" },
+            "critical": { "type": "number" }
+          }
+        },
+        "availability": {
+          "type": "object",
+          "properties": {
+            "target": { "type": "number" },
+            "warning": { "type": "number" },
+            "critical": { "type": "number" }
+          }
+        }
+      }
+    },
+    "infra_reliability": {
+      "type": "object",
+      "properties": {
+        "saturation": {
+          "type": "object",
+          "properties": {
+            "cpu": {
+              "type": "object",
+              "properties": {
+                "warning": { "type": "number" },
+                "critical": { "type": "number" }
+              }
+            },
+            "memory": {
+              "type": "object",
+              "properties": {
+                "warning": { "type": "number" },
+                "critical": { "type": "number" }
+              }
+            },
+            "disk": {
+              "type": "object",
+              "properties": {
+                "warning": { "type": "number" },
+                "critical": { "type": "number" }
+              }
+            },
+            "network": {
+              "type": "object",
+              "properties": {
+                "warning": { "type": "number" },
+                "critical": { "type": "number" }
+              }
+            }
+          }
+        },
+        "pod_health": {
+          "type": "object",
+          "properties": {
+            "restart_warning": { "type": "integer" },
+            "restart_critical": { "type": "integer" }
+          }
+        },
+        "node_health": {
+          "type": "object",
+          "properties": {
+            "ready_percentage": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "slo": {
+      "type": "object",
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "availability": { "type": "number" },
+            "latency_p95_ms": { "type": "number" },
+            "latency_p99_ms": { "type": "number" },
+            "error_rate": { "type": "number" }
+          }
+        },
+        "error_budget": {
+          "type": "object",
+          "properties": {
+            "window_days": { "type": "integer", "minimum": 1 },
+            "burn_rate": {
+              "type": "object",
+              "properties": {
+                "fast_burn_threshold": { "type": "number" },
+                "slow_burn_threshold": { "type": "number" }
+              }
+            },
+            "alert_threshold": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "slo_gates": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "block_on_failure": { "type": "boolean" },
+        "pass_threshold": { "type": "number", "minimum": 0, "maximum": 100 },
+        "warn_threshold": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "dora": { "type": "number", "minimum": 0, "maximum": 1 },
+            "devsecops": { "type": "number", "minimum": 0, "maximum": 1 },
+            "app_reliability": { "type": "number", "minimum": 0, "maximum": 1 },
+            "infra_reliability": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "health_score": {
+          "type": "object",
+          "properties": {
+            "good": { "type": "number" },
+            "acceptable": { "type": "number" },
+            "needs_attention": { "type": "number" },
+            "critical": { "type": "number" }
+          }
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "properties": {
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["json", "markdown", "csv"]
+          }
+        },
+        "include_raw_data": { "type": "boolean" },
+        "json_indent": { "type": "integer" },
+        "markdown_template": { "type": "string" }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "history": {
+          "type": "object",
+          "properties": {
+            "max_entries": { "type": "integer", "minimum": 1 },
+            "retention_days": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "base_path": { "type": "string" }
+      }
+    },
+    "synthetic": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "method": { "type": "string", "enum": ["GET", "POST", "HEAD"] },
+              "expected_status": { "type": "integer" }
+            },
+            "required": ["name", "url"]
+          }
+        },
+        "check_interval_seconds": { "type": "integer", "minimum": 10 },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "regions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

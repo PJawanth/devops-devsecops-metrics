@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "DevSecOps Metrics Dashboard",
+    "description": "Security metrics and vulnerability tracking",
+    "refreshInterval": 300,
+    "version": "1.0"
+  },
+  "security_score": {
+    "overall_score": 0,
+    "grade": "N/A",
+    "status": "unknown",
+    "component_scores": {
+      "vulnerabilities": 0,
+      "sla_compliance": 0,
+      "scan_coverage": 0,
+      "security_debt": 0,
+      "policy_compliance": 0
+    }
+  },
+  "vulnerabilities": {
+    "total_open": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "by_source": {
+      "dependabot": 0,
+      "code_scanning": 0,
+      "secret_scanning": 0
+    },
+    "risk_score": 0
+  },
+  "mttr_by_severity": {
+    "critical": {
+      "mttr_hours": 0,
+      "sla_hours": 24,
+      "sla_met": true
+    },
+    "high": {
+      "mttr_hours": 0,
+      "sla_hours": 72,
+      "sla_met": true
+    },
+    "medium": {
+      "mttr_hours": 0,
+      "sla_hours": 168,
+      "sla_met": true
+    },
+    "low": {
+      "mttr_hours": 0,
+      "sla_hours": 720,
+      "sla_met": true
+    }
+  },
+  "sla_compliance": {
+    "overall_compliance_pct": 0,
+    "total_fixed": 0,
+    "within_sla": 0,
+    "breached": 0
+  },
+  "scan_coverage": {
+    "sast": { "enabled": false, "coverage_pct": 0 },
+    "sca": { "enabled": false, "coverage_pct": 0 },
+    "secrets": { "enabled": false, "coverage_pct": 0 },
+    "dast": { "enabled": false, "coverage_pct": 0 }
+  },
+  "security_debt": {
+    "debt_score": 0,
+    "status": "unknown",
+    "aging_buckets": {
+      "0-7_days": 0,
+      "8-30_days": 0,
+      "31-90_days": 0,
+      "90+_days": 0
+    }
+  },
+  "updated_at": null
+}

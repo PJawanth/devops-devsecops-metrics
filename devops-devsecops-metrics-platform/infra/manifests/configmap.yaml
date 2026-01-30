@@ -1,0 +1,187 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-metrics
+  labels:
+    name: devops-metrics
+    app.kubernetes.io/name: devops-metrics
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devops-metrics-config
+  namespace: devops-metrics
+  labels:
+    app: devops-metrics
+data:
+  # Azure configuration
+  azure-subscription-id: "<AZURE_SUBSCRIPTION_ID>"
+  azure-resource-group: "<AZURE_RESOURCE_GROUP>"
+  azure-log-analytics-workspace: "<LOG_ANALYTICS_WORKSPACE_NAME>"
+  azure-app-insights-name: "<APP_INSIGHTS_NAME>"
+  azure-aks-cluster-name: "<AKS_CLUSTER_NAME>"
+  
+  # GitHub configuration
+  github-owner: "<GITHUB_OWNER>"
+  github-repo: "<GITHUB_REPO>"
+  
+  # Prometheus configuration
+  prometheus-url: "http://prometheus-server.monitoring.svc.cluster.local:9090"
+  
+  # Application configuration
+  config.yml: |
+    collection:
+      interval_seconds: 300
+      lookback_days: 30
+    
+    github:
+      enabled: true
+      owner: "<GITHUB_OWNER>"
+      repo: "<GITHUB_REPO>"
+    
+    azure:
+      enabled: true
+      subscription_id: "<AZURE_SUBSCRIPTION_ID>"
+      resource_group: "<AZURE_RESOURCE_GROUP>"
+      log_analytics_workspace: "<LOG_ANALYTICS_WORKSPACE_NAME>"
+      app_insights_name: "<APP_INSIGHTS_NAME>"
+      aks_cluster_name: "<AKS_CLUSTER_NAME>"
+    
+    prometheus:
+      enabled: true
+      url: "http://prometheus-server.monitoring.svc.cluster.local:9090"
+    
+    thresholds:
+      dora:
+        deployment_frequency:
+          elite: 7
+          high: 1
+          medium: 0.25
+          low: 0.08
+        lead_time_hours:
+          elite: 24
+          high: 168
+          medium: 720
+          low: 4320
+        change_failure_rate:
+          elite: 5
+          high: 10
+          medium: 15
+          low: 30
+        time_to_restore_hours:
+          elite: 1
+          high: 24
+          medium: 168
+          low: 720
+      security:
+        vulnerability_sla:
+          critical: 24
+          high: 72
+          medium: 168
+          low: 720
+    
+    slo:
+      availability:
+        target: 99.9
+      latency:
+        p95_target_ms: 500
+        p99_target_ms: 1000
+      error_rate:
+        target: 0.1
+    
+    storage:
+      local:
+        enabled: true
+        path: /data/metrics
+        retention_days: 90
+    
+    reporting:
+      formats:
+        - json
+        - markdown
+      output_path: /data/reports
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: devops-metrics-secrets
+  namespace: devops-metrics
+  labels:
+    app: devops-metrics
+type: Opaque
+stringData:
+  # GitHub Personal Access Token with repo read permissions
+  github-token: "<GITHUB_PAT>"
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: devops-metrics-collector
+  namespace: devops-metrics
+  labels:
+    app: devops-metrics
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: devops-metrics-collector
+            azure.workload.identity/use: "true"
+        spec:
+          serviceAccountName: devops-metrics-sa
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+          containers:
+            - name: collector
+              image: devopsmetricsacr.azurecr.io/devops-metrics:latest
+              imagePullPolicy: Always
+              command:
+                - python
+                - main.py
+                - --once
+              env:
+                - name: CONFIG_PATH
+                  value: /etc/devops-metrics/config.yml
+                - name: GITHUB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: devops-metrics-secrets
+                      key: github-token
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 1000
+              volumeMounts:
+                - name: config
+                  mountPath: /etc/devops-metrics
+                  readOnly: true
+                - name: data
+                  mountPath: /data
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: config
+              configMap:
+                name: devops-metrics-config
+            - name: data
+              persistentVolumeClaim:
+                claimName: devops-metrics-data
+            - name: tmp
+              emptyDir: {}

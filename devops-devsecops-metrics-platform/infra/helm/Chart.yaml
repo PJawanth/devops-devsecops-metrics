@@ -1,0 +1,25 @@
+apiVersion: v2
+name: devops-metrics
+description: A Helm chart for the DevOps/DevSecOps Metrics Platform
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - devops
+  - metrics
+  - dora
+  - devsecops
+  - monitoring
+home: https://github.com/your-org/devops-devsecops-metrics-platform
+maintainers:
+  - name: Platform Team
+    email: platform@example.com
+dependencies:
+  - name: prometheus
+    version: "25.x.x"
+    repository: https://prometheus-community.github.io/helm-charts
+    condition: prometheus.enabled
+  - name: grafana
+    version: "7.x.x"
+    repository: https://grafana.github.io/helm-charts
+    condition: grafana.enabled

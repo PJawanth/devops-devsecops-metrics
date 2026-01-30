@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "title": "DORA Metrics Dashboard",
+    "description": "DevOps Research and Assessment (DORA) key metrics",
+    "refreshInterval": 300,
+    "version": "1.0"
+  },
+  "metrics": {
+    "deployment_frequency": {
+      "value": 0,
+      "unit": "per_week",
+      "performance_level": "unknown",
+      "target": 1,
+      "trend": "stable"
+    },
+    "lead_time": {
+      "value": 0,
+      "unit": "hours",
+      "performance_level": "unknown",
+      "target": 168,
+      "trend": "stable"
+    },
+    "change_failure_rate": {
+      "value": 0,
+      "unit": "percent",
+      "performance_level": "unknown",
+      "target": 10,
+      "trend": "stable"
+    },
+    "time_to_restore": {
+      "value": 0,
+      "unit": "hours",
+      "performance_level": "unknown",
+      "target": 24,
+      "trend": "stable"
+    }
+  },
+  "overall": {
+    "level": "unknown",
+    "score": 0,
+    "health_score": 0,
+    "targets_met": 0,
+    "total_targets": 4
+  },
+  "thresholds": {
+    "deployment_frequency": {
+      "elite": 7,
+      "high": 1,
+      "medium": 0.25,
+      "low": 0.08
+    },
+    "lead_time_hours": {
+      "elite": 24,
+      "high": 168,
+      "medium": 720,
+      "low": 4320
+    },
+    "change_failure_rate": {
+      "elite": 5,
+      "high": 10,
+      "medium": 15,
+      "low": 30
+    },
+    "time_to_restore_hours": {
+      "elite": 1,
+      "high": 24,
+      "medium": 168,
+      "low": 720
+    }
+  },
+  "updated_at": null
+}

@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "title": "Flow Metrics Dashboard",
+    "description": "Work in progress, cycle time, and throughput metrics",
+    "refreshInterval": 300,
+    "version": "1.0"
+  },
+  "work_in_progress": {
+    "total": 0,
+    "open_prs": 0,
+    "in_progress_issues": 0,
+    "wip_limit": 10,
+    "wip_ratio": 0,
+    "status": "unknown",
+    "exceeds_limit": false
+  },
+  "cycle_time": {
+    "average_days": 0,
+    "p50_days": 0,
+    "p85_days": 0,
+    "p95_days": 0,
+    "target_days": 5,
+    "status": "unknown",
+    "meets_target": true
+  },
+  "throughput": {
+    "prs_per_week": 0,
+    "issues_per_week": 0,
+    "deployments_per_week": 0,
+    "trend": "stable"
+  },
+  "flow_efficiency": {
+    "efficiency_pct": 0,
+    "active_time_hours": 0,
+    "wait_time_hours": 0,
+    "status": "unknown",
+    "benchmark": {
+      "excellent": 40,
+      "good": 25,
+      "typical": 15
+    }
+  },
+  "flow_distribution": {
+    "feature": 0,
+    "bugfix": 0,
+    "maintenance": 0,
+    "documentation": 0,
+    "other": 0
+  },
+  "flow_health": {
+    "score": 0,
+    "status": "unknown",
+    "recommendations": []
+  },
+  "updated_at": null
+}

@@ -1,0 +1,190 @@
+# Default values for devops-metrics
+# This is a YAML-formatted file.
+
+replicaCount: 2
+
+image:
+  repository: devopsmetricsacr.azurecr.io/devops-metrics
+  pullPolicy: IfNotPresent
+  tag: ""  # Overrides the image tag (defaults to appVersion)
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations:
+    azure.workload.identity/client-id: ""  # Set to managed identity client ID
+  name: ""
+
+podAnnotations:
+  azure.workload.identity/use: "true"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  capabilities:
+    drop:
+      - ALL
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: nginx
+  annotations:
+    kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: devops-metrics.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: devops-metrics-tls
+      hosts:
+        - devops-metrics.example.com
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                  - devops-metrics
+          topologyKey: kubernetes.io/hostname
+
+# Metrics collection configuration
+metricsConfig:
+  collectionInterval: 300  # seconds
+  lookbackDays: 30
+  
+  # GitHub settings
+  github:
+    enabled: true
+    owner: ""
+    repo: ""
+    tokenSecretName: github-token
+    tokenSecretKey: token
+  
+  # Azure settings
+  azure:
+    enabled: true
+    subscriptionId: ""
+    resourceGroup: ""
+    logAnalyticsWorkspace: ""
+    appInsightsName: ""
+    aksClusterName: ""
+  
+  # Prometheus settings
+  prometheus:
+    enabled: true
+    url: "http://prometheus-server:9090"
+  
+  # Thresholds
+  thresholds:
+    dora:
+      deployment_frequency:
+        elite: 7
+        high: 1
+        medium: 0.25
+        low: 0.08
+      lead_time_hours:
+        elite: 24
+        high: 168
+        medium: 720
+        low: 4320
+      change_failure_rate:
+        elite: 5
+        high: 10
+        medium: 15
+        low: 30
+      time_to_restore_hours:
+        elite: 1
+        high: 24
+        medium: 168
+        low: 720
+    
+    security:
+      vulnerability_sla:
+        critical: 24
+        high: 72
+        medium: 168
+        low: 720
+
+# Storage configuration
+storage:
+  enabled: true
+  className: managed-premium
+  size: 10Gi
+  accessMode: ReadWriteOnce
+
+# Prometheus subchart configuration
+prometheus:
+  enabled: true
+  server:
+    persistentVolume:
+      enabled: true
+      size: 50Gi
+    retention: 15d
+
+# Grafana subchart configuration
+grafana:
+  enabled: true
+  adminPassword: ""  # Set via secret
+  persistence:
+    enabled: true
+    size: 5Gi
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: 'default'
+          orgId: 1
+          folder: 'DevOps Metrics'
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/default
+
+# CronJob for scheduled metrics collection
+cronJob:
+  enabled: true
+  schedule: "*/5 * * * *"  # Every 5 minutes
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid

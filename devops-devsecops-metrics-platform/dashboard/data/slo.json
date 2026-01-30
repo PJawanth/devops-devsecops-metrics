@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "title": "SLO Dashboard",
+    "description": "Service Level Objectives and error budget tracking",
+    "refreshInterval": 60,
+    "version": "1.0"
+  },
+  "slo_targets": {
+    "availability": 99.9,
+    "latency_p95_ms": 500,
+    "latency_p99_ms": 1000,
+    "error_rate": 0.1
+  },
+  "availability_slo": {
+    "actual_pct": 0,
+    "target_pct": 99.9,
+    "meets_slo": false,
+    "gap_pct": 0,
+    "status": "unknown"
+  },
+  "latency_slo": {
+    "p95": {
+      "actual_ms": 0,
+      "target_ms": 500,
+      "meets_slo": false
+    },
+    "p99": {
+      "actual_ms": 0,
+      "target_ms": 1000,
+      "meets_slo": false
+    },
+    "overall_meets_slo": false,
+    "status": "unknown"
+  },
+  "error_rate_slo": {
+    "actual_pct": 0,
+    "target_pct": 0.1,
+    "meets_slo": false,
+    "status": "unknown"
+  },
+  "error_budget": {
+    "window_days": 30,
+    "target_availability": 99.9,
+    "actual_availability": 0,
+    "budget_total_pct": 0.1,
+    "budget_consumed_pct": 0,
+    "budget_remaining_pct": 100,
+    "budget_minutes_total": 43.2,
+    "budget_minutes_remaining": 43.2,
+    "status": "healthy"
+  },
+  "burn_rate": {
+    "burn_rate": 0,
+    "is_fast_burning": false,
+    "is_slow_burning": false,
+    "projected_exhaustion_days": null,
+    "alert_level": "none"
+  },
+  "overall_compliance": {
+    "slos_met": {
+      "availability": false,
+      "latency_p95": false,
+      "latency_p99": false,
+      "error_rate": false
+    },
+    "met_count": 0,
+    "total_slos": 4,
+    "compliance_pct": 0,
+    "all_met": false,
+    "status": "unknown"
+  },
+  "composite_sli": {
+    "composite_score": 0,
+    "grade": "N/A"
+  },
+  "report": {
+    "recommendations": [],
+    "alert_required": false,
+    "alert_type": "none"
+  },
+  "updated_at": null
+}

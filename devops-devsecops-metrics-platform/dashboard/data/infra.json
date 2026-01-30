@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "title": "Infrastructure Metrics Dashboard",
+    "description": "Infrastructure health, saturation, and capacity metrics",
+    "refreshInterval": 60,
+    "version": "1.0"
+  },
+  "saturation": {
+    "by_resource": {
+      "cpu": {
+        "usage_pct": 0,
+        "warning_threshold": 70,
+        "critical_threshold": 90,
+        "status": "unknown"
+      },
+      "memory": {
+        "usage_pct": 0,
+        "warning_threshold": 80,
+        "critical_threshold": 95,
+        "status": "unknown"
+      },
+      "disk": {
+        "usage_pct": 0,
+        "warning_threshold": 80,
+        "critical_threshold": 90,
+        "status": "unknown"
+      },
+      "network": {
+        "usage_pct": 0,
+        "warning_threshold": 70,
+        "critical_threshold": 90,
+        "status": "unknown"
+      }
+    },
+    "overall_status": "unknown"
+  },
+  "node_health": {
+    "total_nodes": 0,
+    "ready_nodes": 0,
+    "not_ready_nodes": 0,
+    "ready_pct": 0,
+    "status": "unknown"
+  },
+  "pod_health": {
+    "total_pods": 0,
+    "running_pods": 0,
+    "pending_pods": 0,
+    "failed_pods": 0,
+    "running_pct": 0,
+    "status": "unknown"
+  },
+  "vm_health": {
+    "total_vms": 0,
+    "healthy_vms": 0,
+    "warning_vms": 0,
+    "critical_vms": 0,
+    "status": "unknown"
+  },
+  "capacity": {
+    "cpu_utilization_pct": 0,
+    "memory_utilization_pct": 0,
+    "scaling_recommendation": "maintain",
+    "urgency": "none"
+  },
+  "cost": {
+    "current_month_cost": 0,
+    "daily_burn_rate": 0,
+    "budget_consumption_pct": 0,
+    "status": "unknown"
+  },
+  "security": {
+    "secure_score_pct": 0,
+    "active_alerts": 0,
+    "unhealthy_recommendations": 0,
+    "status": "unknown"
+  },
+  "health_score": {
+    "score": 0,
+    "status": "unknown",
+    "component_scores": {
+      "saturation": 0,
+      "nodes": 0,
+      "pods": 0,
+      "security": 0,
+      "cost": 0
+    }
+  },
+  "updated_at": null
+}

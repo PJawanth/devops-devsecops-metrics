@@ -1,0 +1,249 @@
+# DevOps/DevSecOps Metrics Platform Configuration
+# ==============================================
+
+# General settings
+general:
+  timezone: "UTC"
+  log_level: "INFO"
+  cache_ttl_minutes: 15
+
+# GitHub configuration
+github:
+  api_url: "https://api.github.com"
+  # Set via GITHUB_TOKEN environment variable
+  token_env_var: "GITHUB_TOKEN"
+  organization: ""
+  repositories: []
+  # Rate limiting
+  rate_limit_buffer: 100
+  retry_attempts: 3
+  retry_delay_seconds: 5
+
+# Azure configuration
+azure:
+  # Authentication method: "managed_identity", "service_principal", "cli"
+  auth_method: "managed_identity"
+  # Required for service_principal auth
+  tenant_id: ""
+  client_id: ""
+  # client_secret should be set via AZURE_CLIENT_SECRET env var
+  
+  subscription_id: ""
+  resource_group: ""
+  
+  # Application Insights
+  app_insights:
+    app_id: ""
+    instrumentation_key: ""
+    workspace_id: ""
+  
+  # Azure Monitor
+  monitor:
+    workspace_id: ""
+    log_analytics_workspace: ""
+  
+  # AKS
+  aks:
+    cluster_name: ""
+    resource_group: ""
+  
+  # Cost Management
+  cost:
+    scope: "subscription"  # subscription, resource_group, management_group
+    budget_name: ""
+
+# Prometheus configuration
+prometheus:
+  enabled: false
+  url: "http://prometheus:9090"
+  # Basic auth (optional)
+  username: ""
+  # password should be set via PROMETHEUS_PASSWORD env var
+
+# DORA metrics configuration
+dora:
+  # Deployment frequency targets (per week)
+  deployment_frequency:
+    elite: 7  # Multiple deploys per day
+    high: 1   # Daily to weekly
+    medium: 0.25  # Weekly to monthly
+    low: 0.08  # Monthly to quarterly
+  
+  # Lead time for changes targets (hours)
+  lead_time:
+    elite: 24     # Less than one day
+    high: 168     # Less than one week
+    medium: 720   # Less than one month
+    low: 4320     # Less than six months
+  
+  # Change failure rate targets (percentage)
+  change_failure_rate:
+    elite: 5
+    high: 10
+    medium: 15
+    low: 30
+  
+  # Time to restore targets (hours)
+  time_to_restore:
+    elite: 1
+    high: 24
+    medium: 168
+    low: 720
+
+# Flow metrics configuration
+flow:
+  # Work in progress limits
+  wip_limit: 10
+  # Cycle time targets (days)
+  cycle_time:
+    target: 5
+    warning: 10
+    critical: 20
+  # Throughput calculation period
+  throughput_period_days: 7
+
+# DevSecOps metrics configuration
+devsecops:
+  # Vulnerability SLA (hours to remediate)
+  vulnerability_sla:
+    critical: 24
+    high: 72
+    medium: 168
+    low: 720
+  
+  # Security scan targets
+  scan_coverage:
+    sast: 100
+    dast: 80
+    sca: 100
+    secrets: 100
+  
+  # Policy compliance threshold
+  policy_compliance_target: 95
+
+# Application reliability configuration
+app_reliability:
+  # Latency thresholds (milliseconds)
+  latency:
+    p50_target: 100
+    p95_target: 500
+    p99_target: 1000
+  
+  # Error rate thresholds (percentage)
+  error_rate:
+    target: 0.1
+    warning: 1.0
+    critical: 5.0
+  
+  # Availability target (percentage)
+  availability:
+    target: 99.9
+    warning: 99.5
+    critical: 99.0
+
+# Infrastructure reliability configuration
+infra_reliability:
+  # Resource saturation thresholds (percentage)
+  saturation:
+    cpu:
+      warning: 70
+      critical: 90
+    memory:
+      warning: 80
+      critical: 95
+    disk:
+      warning: 80
+      critical: 90
+    network:
+      warning: 70
+      critical: 90
+  
+  # Pod health thresholds
+  pod_health:
+    restart_warning: 3
+    restart_critical: 10
+  
+  # Node health
+  node_health:
+    ready_percentage: 100
+
+# SLO configuration
+slo:
+  # Default SLO targets
+  defaults:
+    availability: 99.9
+    latency_p95_ms: 500
+    latency_p99_ms: 1000
+    error_rate: 0.1
+  
+  # Error budget configuration
+  error_budget:
+    # Rolling window in days
+    window_days: 30
+    # Burn rate alert thresholds
+    burn_rate:
+      # 1-hour burn rate (fast burn)
+      fast_burn_threshold: 14.4
+      # 6-hour burn rate (slow burn)
+      slow_burn_threshold: 6
+    # Alert when budget remaining falls below
+    alert_threshold: 25
+
+# SLO gates configuration
+slo_gates:
+  # Enable/disable SLO gates
+  enabled: true
+  # Gate behavior on failure
+  block_on_failure: false
+  # Thresholds
+  pass_threshold: 50  # % error budget remaining
+  warn_threshold: 25  # % error budget remaining
+
+# Threshold evaluation
+thresholds:
+  # Overall health calculation weights
+  weights:
+    dora: 0.25
+    devsecops: 0.20
+    app_reliability: 0.30
+    infra_reliability: 0.25
+  
+  # Health score thresholds
+  health_score:
+    good: 80
+    acceptable: 60
+    needs_attention: 40
+    critical: 20
+
+# Export configuration
+export:
+  # Output formats
+  formats:
+    - json
+    - markdown
+  # Include raw data in exports
+  include_raw_data: false
+  # Pretty print JSON
+  json_indent: 2
+  # Markdown template
+  markdown_template: "default"
+
+# Storage configuration
+storage:
+  # History retention
+  history:
+    max_entries: 100
+    retention_days: 90
+  # Local storage path
+  base_path: "../dashboard/data"
+
+# Synthetic checks configuration
+synthetic:
+  enabled: false
+  endpoints: []
+  check_interval_seconds: 60
+  timeout_seconds: 10
+  # Regions for distributed checks
+  regions:
+    - "eastus"
+    - "westeurope"
